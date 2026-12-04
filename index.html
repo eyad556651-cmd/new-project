@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eyad Cube Shop | متجر أنس لمكعبات السرعة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- شريط الإعلانات العلوي (نفس ستايل SpeedCubeShop) -->
+  <div class="top-banner">
+    🚚 شحن مجاني للطلبات فوق 1,500 ج.م داخل مصر | استخدم كود: <strong>ANAS10</strong> لخصم 10%
+  </div>
+
+  <!-- الهيدر والقائمة الرئيسية -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <div class="logo">
+        <span class="cube-icon">🧊</span>
+        <div>
+          <h1>Eyad CUBE SHOP</h1>
+          <small>متجر مكعبات السرعة الاحترافية</small>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="ابحث عن مكعب (GAN, MoYu, 3x3, زيوت)..." />
+      </div>
+
+      <button class="cart-btn" onclick="toggleCart()">
+        🛒 السلة (<span id="cartCount">0</span>)
+      </button>
+    </div>
+
+    <!-- شريط التصنيفات -->
+    <nav class="categories-bar">
+      <div class="container cat-links">
+        <button class="cat-btn active" onclick="filterProducts('all', this)">الكل</button>
+        <button class="cat-btn" onclick="filterProducts('3x3', this)">مكعبات 3x3</button>
+        <button class="cat-btn" onclick="filterProducts('2x2', this)">2x2 & 4x4</button>
+        <button class="cat-btn" onclick="filterProducts('special', this)">أشكال مميزة</button>
+        <button class="cat-btn" onclick="filterProducts('lube', this)">زيوت وإكسسوارات</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- البانر الترويجي الرئيسي -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <span class="badge">وصل حديثاً في مصر 🇪🇬</span>
+        <h2>أقوى مكعبات السرعة المغناطيسية العالمية</h2>
+        <p>احصل على أحدث إصدارات GAN و MoYu و QiYi مع تجهيز وضبط احترافي (Pro Setup) وأسرع شحن لجميع المحافظات.</p>
+        <a href="#productsSection" class="btn-primary">تسوق الآن</a>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1591991731833-b4807cf7ef94?auto=format&fit=crop&w=800&q=80" alt="Speed Cube" />
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم المنتجات -->
+  <main class="container" id="productsSection">
+    <div class="section-header">
+      <h3 id="sectionTitle">الأكثر مبيعاً</h3>
+      <span id="productCountText">عرض جميع المنتجات</span>
+    </div>
+
+    <div class="products-grid" id="productsGrid">
+      <!-- المنتجات ستظهر هنا تلقائياً من ملف script.js -->
+    </div>
+  </main>
+
+  <!-- نافذة سلة المشتريات الجانبية -->
+  <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h3>🛒 سلة المشتريات</h3>
+      <button class="close-btn" onclick="toggleCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <p class="empty-msg">سلة المشتريات فارغة حالياً.</p>
+    </div>
+    <div class="cart-footer">
+      <div class="total-row">
+        <span>الإجمالي:</span>
+        <strong id="cartTotal">0 ج.م</strong>
+      </div>
+      <button class="checkout-btn" onclick="checkout()">إتمام الطلب الآن</button>
+    </div>
+  </aside>
+
+  <!-- الفوتر -->
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 <strong>Anas Cube Shop</strong> - جميع الحقوق محفوظة. الأسعار شاملة الضريبة بالجنيه المصري.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
